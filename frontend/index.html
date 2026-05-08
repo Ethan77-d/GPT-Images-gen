@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GPT-Image-2 图片生成工具</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">DragonCode GPT-Image-2</p>
+        <h1>图片生成工作台</h1>
+      </div>
+      <div class="status-pill" id="apiStatus">后端检查中</div>
+    </header>
+
+    <main class="app-shell">
+      <section class="workspace">
+        <form class="panel generator-form" id="generationForm">
+          <div class="form-topline">
+            <h2>生成参数</h2>
+            <div class="mode-switch" role="tablist" aria-label="生成模式">
+              <button class="mode-button active" type="button" data-mode="text">文生图</button>
+              <button class="mode-button" type="button" data-mode="image">图生图</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>系统提示词（可选）</span>
+            <textarea
+              id="systemPrompt"
+              class="system-prompt"
+              rows="4"
+              maxlength="4000"
+              placeholder="例如：保持画面干净、避免文字、水彩质感、浅色背景"
+            ></textarea>
+          </label>
+
+          <label class="field">
+            <span>提示词</span>
+            <textarea
+              id="prompt"
+              rows="8"
+              maxlength="8000"
+              placeholder="描述你要生成或编辑的图片，例如：一只可爱的猫咪在阳光下打盹"
+              required
+            ></textarea>
+          </label>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>图片比例</span>
+              <select id="size">
+                <option value="auto">auto</option>
+                <option value="1:1" selected>1:1</option>
+                <option value="3:2">3:2</option>
+                <option value="2:3">2:3</option>
+                <option value="4:3">4:3</option>
+                <option value="3:4">3:4</option>
+                <option value="5:4">5:4</option>
+                <option value="4:5">4:5</option>
+                <option value="16:9">16:9</option>
+                <option value="9:16">9:16</option>
+                <option value="2:1">2:1</option>
+                <option value="1:2">1:2</option>
+                <option value="21:9">21:9</option>
+                <option value="9:21">9:21</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>分辨率</span>
+              <select id="resolution">
+                <option value="1k">1k</option>
+                <option value="2k" selected>2k</option>
+                <option value="4k">4k</option>
+              </select>
+            </label>
+          </div>
+
+          <section class="reference-section" id="referenceSection">
+            <div class="section-heading">
+              <h3>参考图片</h3>
+              <span id="referenceCount">0 / 16</span>
+            </div>
+
+            <label class="field">
+              <span>图片 URL</span>
+              <div class="inline-input">
+                <input id="imageUrlInput" type="url" placeholder="https://example.com/photo.jpg" />
+                <button type="button" id="addUrlButton">添加</button>
+              </div>
+            </label>
+
+            <label class="file-drop" for="imageFileInput">
+              <input id="imageFileInput" type="file" accept="image/*" multiple />
+              <span>选择本地图片，自动转为 base64 data URI</span>
+            </label>
+
+            <div class="reference-list" id="referenceList"></div>
+          </section>
+
+          <div class="validation-note" id="validationNote"></div>
+
+          <div class="actions">
+            <button class="primary-button" id="submitButton" type="submit">提交生成任务</button>
+            <button class="secondary-button" id="clearButton" type="button">清空</button>
+          </div>
+        </form>
+
+        <aside class="panel task-panel">
+          <div class="task-header">
+            <div>
+              <h2>任务状态</h2>
+              <p id="taskId">尚未提交任务</p>
+            </div>
+            <button class="secondary-button compact" id="manualPollButton" type="button" disabled>查询</button>
+          </div>
+
+          <div class="progress-box">
+            <div class="progress-meta">
+              <span id="taskStatus">待提交</span>
+              <strong id="taskProgress">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="progressBar"></div>
+            </div>
+          </div>
+
+          <div class="message-box" id="messageBox">填写提示词后提交任务，图片完成后会展示在下方。</div>
+
+          <div class="result-grid" id="resultGrid"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
